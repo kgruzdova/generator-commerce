@@ -60,23 +60,7 @@
 }
 .work-row textarea{width:100%;min-height:0;height:auto;resize:none;overflow:hidden;padding:8px 7px;font-size:11px;line-height:1.35}
 @media(max-width:560px){.work-row textarea{min-height:40px;padding:9px 10px;font-size:13px;line-height:1.4}}
-.works-fieldset{container-type:inline-size}
-@container (max-width:570px){
-  .work-head{display:none}
-  .work-row{position:relative;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px;padding:14px 0;border-top:1px solid #e4e8ee}
-  .work-cell::before{display:block;margin:0 0 5px;color:#758093;font-size:10px;font-weight:600}
-  .work-cell:nth-child(1){grid-column:1/-1;padding-right:34px}
-  .work-cell:nth-child(1)::before{content:"Наименование"}
-  .work-cell:nth-child(2)::before{content:"Описание"}
-  .work-cell:nth-child(3)::before{content:"Единица измерения"}
-  .work-cell:nth-child(4)::before{content:"Количество"}
-  .work-cell:nth-child(5)::before{content:"Цена за единицу, ₽"}
-  .work-row input{height:40px;font-size:13px;padding:9px 10px}
-  .work-row textarea{min-height:40px;padding:9px 10px;font-size:13px;line-height:1.4}
-  .work-row .work-subtotal{grid-column:1/-1;justify-self:end;font-size:12px;padding:3px 0}
-  .work-row .work-subtotal::before{content:"Сумма: ";color:#596273;font-weight:400}
-  .work-row .remove-work{position:absolute;top:8px;right:0;width:30px;height:30px;padding:0}
-}
+.works-fieldset{min-width:0}
 @page{size:A4 portrait;margin:10mm}
 @media print{html,body{background:#fff!important;color:#20242c!important;width:100%;min-width:0}.screen-only{display:none!important}.layout{display:block;max-width:none;min-height:0;margin:0}.preview-area{display:block;padding:0}.document{display:block!important;max-width:none;margin:0;padding:0;box-shadow:none;overflow:visible;font-size:11pt;line-height:1.4}.doc-header,.doc-recipient,.doc-footer{break-inside:avoid;page-break-inside:avoid}.doc-rule{background:#2457a7!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}.doc-recipient{background:#fff;border:1px solid #d9dee7;border-left:2px solid #2457a7}.doc-works table thead{display:table-header-group}.doc-works table tfoot{display:table-footer-group}.doc-works tr{break-inside:avoid;page-break-inside:avoid}.doc-works th{background:#fff;color:#20242c}.doc-section{break-inside:auto;page-break-inside:auto}.doc-section h2{break-after:avoid-page;page-break-after:avoid}.doc-prose{white-space:pre-wrap;overflow:visible;overflow-wrap:anywhere;orphans:3;widows:3}.doc-validity{break-inside:avoid;page-break-inside:avoid}.doc-footer a{color:#20242c}}
 @media print{
@@ -94,7 +78,7 @@
   .doc-validity{break-after:avoid-page;page-break-after:avoid}
   .doc-footer{min-width:0;break-before:avoid-page;page-break-before:avoid}
   .doc-footer>p,.doc-footer>div{min-width:0;overflow-wrap:anywhere;word-break:break-word}
-  .doc-footer a{overflow-wrap:anywhere;word-break:break-word}
+  .doc-footer a{white-space:nowrap;overflow-wrap:normal;word-break:normal}
 }
 [hidden]{display:none!important}
 
@@ -159,7 +143,7 @@ body{min-width:0;height:100vh;overflow:hidden}
 .doc-validity{margin-top:14px}
 .doc-footer{align-items:flex-start}
 .doc-footer>p strong{color:#2457a7}
-.doc-footer::after{content:"ЛИНИЯ ВЕБ · hello@linia-web.example";align-self:flex-end;color:#596273;font-size:8pt}
+.doc-footer a{white-space:nowrap}
 .editor{border-right:1px solid #e1e5ec;border-bottom:0}
 @media(max-width:1000px){.layout{grid-template-columns:minmax(480px,51%) minmax(0,1fr)}.editor{padding:25px 22px 42px}.preview-area{padding:20px 14px 30px}.stage-row{grid-template-columns:1fr 1fr}.stage-row .remove-work{grid-column:2;justify-self:end;grid-row:1}.stage-row input{height:42px}}
 @media(max-width:760px){body{height:auto;min-height:100vh;overflow:auto}.layout{height:auto;min-height:calc(100vh - 60px);grid-template-columns:1fr;display:flex;flex-direction:column}.editor{border-right:0;border-bottom:1px solid #e1e5ec}.editor,.preview-area{overflow:visible}.stage-row{grid-template-columns:1fr 1fr}.stage-row textarea:first-child{grid-column:1/-1}.doc-page-stage{margin-bottom:6px}.doc-works table,.doc-stages-table{font-size:7.5pt}}
@@ -169,25 +153,23 @@ body{min-width:0;height:100vh;overflow:hidden}
   .doc-works table,.doc-stages-table{font-size:9pt}
   .doc-page{font-family:Arial,"Segoe UI",sans-serif}
 }
-@container (max-width:600px){
-  .work-head{display:none}
-  .work-row{position:relative;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px;padding:14px 0;border-top:1px solid #e4e8ee}
-  .work-row>*,.work-cell{min-width:0}
-  .work-cell:nth-child(1),.work-cell:nth-child(2){grid-column:1/-1}
-  .work-cell:nth-child(1){padding-right:34px}
-  .work-cell:nth-child(1)::before{content:"Наименование"}
-  .work-cell:nth-child(2)::before{content:"Описание"}
-  .work-cell:nth-child(3)::before{content:"Единица измерения"}
-  .work-cell:nth-child(4)::before{content:"Количество"}
-  .work-cell:nth-child(5)::before{content:"Цена за единицу, ₽"}
-  .work-row input{height:40px;font-size:13px;padding:9px 10px}
-  .work-row textarea{min-height:40px;padding:9px 10px;font-size:13px;line-height:1.4}
-  .work-row .work-subtotal{grid-column:2;justify-self:end;font-size:12px;padding:3px 0}
-  .work-row .work-subtotal::before{content:"Сумма: ";color:#596273;font-weight:400}
-  .work-row .remove-work{position:absolute;top:8px;right:0;width:30px;height:30px;padding:0}
-}
-
-
 
 .works-help{margin:-5px 0 14px;color:#758093;font-size:11px;line-height:1.4}.work-cell select{display:block;width:100%;height:32px;margin-bottom:5px;padding:5px 24px 5px 7px;border:1px solid #dce1e9;border-radius:5px;background:#f7f9fc;color:#34435b;font:11px Arial,sans-serif}.work-cell select:focus{outline:0;border-color:#5980bf;box-shadow:0 0 0 3px #2457a71c}
+
+.work-head{display:none}
+.work-row{position:relative;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px;padding:14px 0;border-top:1px solid #e4e8ee}
+.work-row>*,.work-cell{min-width:0}
+.work-cell::before{display:block;margin:0 0 5px;color:#758093;font-size:10px;font-weight:600}
+.work-cell:nth-child(1),.work-cell:nth-child(2){grid-column:1/-1}
+.work-cell:nth-child(1){padding-right:34px}
+.work-cell:nth-child(1)::before{content:"Наименование"}
+.work-cell:nth-child(2)::before{content:"Описание"}
+.work-cell:nth-child(3)::before{content:"Единица измерения"}
+.work-cell:nth-child(4)::before{content:"Количество"}
+.work-cell:nth-child(5)::before{content:"Цена за единицу, ₽"}
+.work-row input{height:40px;font-size:13px;padding:9px 10px}
+.work-row textarea{min-height:40px;padding:9px 10px;font-size:13px;line-height:1.4}
+.work-row .work-subtotal{grid-column:1/-1;justify-self:end;font-size:12px;padding:3px 0}
+.work-row .work-subtotal::before{content:"Сумма: ";color:#596273;font-weight:400}
+.work-row .remove-work{position:absolute;top:8px;right:0;width:30px;height:30px;padding:0}
 
