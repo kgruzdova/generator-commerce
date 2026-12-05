@@ -1,0 +1,36 @@
+{
+  "name": "line-web-proposal-studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Локальный генератор коммерческих предложений Линия Веб",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis"
+  },
+  "devDependencies": {
+    "electron": "^38.8.6",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "ru.liniaweb.proposalstudio",
+    "productName": "Генератор КП Линия Веб",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "index.html",
+      "styles.css",
+      "app.js",
+      "info/logo.png",
+      "electron/**/*"
+    ],
+    "win": {
+      "target": "nsis"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  }
+}

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f2f4f8">
+  <title>КП Студия — Линия Веб</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="app-header screen-only"><div class="header-inner"><a class="wordmark" href="#top" aria-label="Линия Веб, начало"><img class="app-logo" src="info/logo.png" alt="ЛИНИЯ ВЕБ"><span>ГЕНЕРАТОР КП</span></a><span class="header-note">Локальное приложение · данные не сохраняются</span></div></header>
+  <main id="top" class="layout">
+    <section class="editor screen-only" aria-labelledby="form-title">
+      <div class="editor-heading"><div class="eyebrow">ДОКУМЕНТ · 01</div><h1 id="form-title">Новое предложение</h1><p>Заполните данные и сформируйте документ. Текст предложения не сохраняется после обновления страницы.</p></div>
+      <form id="proposal-form" novalidate>
+        <fieldset><legend><span>01</span> Клиент и проект</legend><div class="field-grid two">
+          <label class="field" data-field="number"><span>Номер КП <b>*</b></span><input id="number" name="number" value="КП-2026-014" autocomplete="off" required><small class="error" aria-live="polite"></small></label>
+          <label class="field" data-field="date"><span>Дата КП <b>*</b></span><input id="date" name="date" type="date" value="2026-12-04" required><small class="error" aria-live="polite"></small></label>
+          <label class="field" data-field="validUntil"><span>Действительно до <b>*</b></span><input id="validUntil" name="validUntil" type="date" value="2026-12-18" required><small class="error" aria-live="polite"></small></label>
+          <label class="field" data-field="company"><span>Компания <b>*</b></span><input id="company" name="company" value="Студия керамики «Тёплая глина»" required><small class="error" aria-live="polite"></small></label>
+          <label class="field" data-field="contact"><span>Контактное лицо <em>необязательно</em></span><input id="contact" name="contact" value="Анна Миронова"><small class="error" aria-live="polite"></small></label>
+          <label class="field" data-field="project"><span>Название проекта <b>*</b></span><input id="project" name="project" value="Лендинг для записи на мастер-классы по керамике" required><small class="error" aria-live="polite"></small></label>
+          <label class="field" data-field="task"><span>Задача клиента <b>*</b></span><textarea id="task" name="task" rows="4" maxlength="10000" required>Создать лендинг студии керамики «Тёплая глина» для знакомства с мастер-классами и сбора заявок. Показать три направления: первое знакомство с глиной, гончарный круг и семейный мастер-класс. На странице разместить описание студии, программы занятий, фотографии работ, цены, ответы на вопросы и контакты. Основное действие посетителя — оставить имя и email для согласования даты занятия.</textarea><small class="field-hint">До 10 000 символов. Абзацы сохраняются.</small><small class="error" aria-live="polite"></small></label>
+          <label class="field" data-field="solution"><span>Предлагаемое решение <b>*</b></span><textarea id="solution" name="solution" rows="3" maxlength="10000" required>Разработать адаптивный лендинг до 7 блоков: структура, дизайн и вёрстка. Добавить форму заявки с передачей сообщения на email заказчика и анимированную графику в одном блоке.</textarea><small class="field-hint">До 10 000 символов. Абзацы сохраняются.</small><small class="error" aria-live="polite"></small></label>
+        </div></fieldset>
+        <fieldset class="works-fieldset"><legend><span>02</span> Состав работ</legend><p class="works-help">Выберите пример в списке или введите своё наименование в поле.</p><div class="work-head" aria-hidden="true"><span>Наименование</span><span>Описание</span><span>Ед.</span><span>Кол-во</span><span>Цена, ₽</span><span>Сумма</span><span></span></div><div id="work-rows" class="work-rows"></div><small id="works-error" class="error works-error" aria-live="polite"></small><button type="button" class="button button-secondary add-button" id="add-work">＋ <span>Добавить работу</span></button><div class="estimate-total"><span>Предварительный итог</span><strong id="form-total">42 000,00 ₽</strong></div></fieldset>
+        <fieldset><legend><span>03</span> Сроки</legend><div class="field-grid">
+          <label class="field" data-field="duration"><span>Срок выполнения <b>*</b></span><input id="duration" name="duration" value="10 рабочих дней после получения материалов и предоплаты" required><small class="error" aria-live="polite"></small></label>
+        </div><div class="stage-editor"><div class="stage-title"><strong>Этапы и результаты</strong><span>Сроки этапов укажите внутри общего срока</span></div><div id="stage-rows"></div><button type="button" class="button button-secondary add-button" id="add-stage">＋ <span>Добавить этап</span></button></div></fieldset>
+        <fieldset><legend><span>04</span> Условия</legend><div class="field-grid">
+          <label class="field" data-field="payment"><span>Порядок оплаты <b>*</b></span><textarea id="payment" name="payment" rows="3" required>Предоплата — 50% (21 000 ₽) после согласования состава работ. Оставшиеся 50% (21 000 ₽) — после приёмки готового лендинга, до передачи файлов проекта. НДС не предъявляется.</textarea><small class="error" aria-live="polite"></small></label>
+          <label class="field" data-field="conditions"><span>Дополнительные условия <em>необязательно</em></span><textarea id="conditions" name="conditions" rows="4" maxlength="10000" placeholder="Можно оставить пустым. Максимум 10 000 символов.">Заказчик предоставляет логотип, фотографии, описание мастер-классов и контакты. В стоимость входят два раунда правок в рамках согласованной структуры. Домен, хостинг, платные шрифты и сторонние подписки оплачиваются отдельно. Поддержка после передачи — 7 календарных дней для исправления ошибок выполненной работы. Предложение носит информационный характер; окончательные условия фиксируются в договоре.</textarea><small class="field-hint">До 10 000 символов. Абзацы сохраняются.</small><small class="error" aria-live="polite"></small></label>
+        </div></fieldset>
+        <div class="form-actions"><button type="submit" class="button button-primary">Сформировать КП <span aria-hidden="true">↗</span></button><p>Данные остаются в форме, пока вы её не обновите.</p></div>
+      </form>
+    </section>
+    <section class="preview-area" aria-labelledby="preview-heading">
+      <div class="preview-toolbar screen-only"><div><div class="eyebrow">ПРЕДПРОСМОТР · 02</div><h2 id="preview-heading">Документ</h2></div><div class="preview-actions"><button type="button" id="edit-button" class="button button-secondary" hidden>← Исправить</button><button type="button" id="print-button" class="button button-dark" hidden>Печать / Сохранить PDF <span aria-hidden="true">↗</span></button></div></div>
+      <div id="preview-placeholder" class="preview-placeholder screen-only"><span class="placeholder-icon">＋</span><strong>Предложение появится здесь</strong><span>Заполните форму и нажмите «Сформировать КП».</span></div>
+      <article id="document" class="document" aria-label="Предпросмотр коммерческого предложения" aria-live="polite" hidden>
+        <header class="doc-header"><div class="doc-brand"><img class="doc-logo" src="info/logo.png" alt="ЛИНИЯ ВЕБ"><span>Студия сайтов для малого бизнеса</span></div><div class="doc-company">Казань<br><span>hello@linia-web.example</span><br><span>linia-web.example</span></div></header>
+        <div class="doc-rule"></div>
+        <section class="doc-title"><div class="doc-kicker">ЛИНИЯ ВЕБ · ПРЕДЛОЖЕНИЕ ДЛЯ ВАШЕГО ПРОЕКТА</div><h1>Коммерческое предложение</h1><h2 id="doc-project" class="doc-project-title"></h2><p id="doc-meta" class="doc-meta"></p></section>
+        <section class="doc-recipient"><p><span>Получатель</span><strong id="doc-company"></strong></p><p id="doc-contact-row"><span>Контактное лицо</span><strong id="doc-contact"></strong></p></section>
+        <section class="doc-section"><h2>Задача клиента</h2><div id="doc-task" class="doc-prose"></div></section>
+        <section class="doc-section"><h2>Предлагаемое решение</h2><div id="doc-solution" class="doc-prose"></div></section>
+        <section class="doc-section doc-works"><h2>Состав работ и стоимость</h2><table><thead><tr><th>Наименование</th><th>Описание</th><th>Стоимость</th></tr></thead><tbody id="doc-work-rows"></tbody></table><div class="doc-grand-total"><span>Итого</span><strong id="doc-total"></strong></div><p class="doc-tax">НДС не предъявляется</p></section>
+        <section class="doc-section" id="doc-stages-section"><h2>Этапы и сроки</h2><table class="doc-stages-table"><thead><tr><th>Этап</th><th>Результат</th><th>Срок</th></tr></thead><tbody id="doc-stage-rows"></tbody></table><p class="doc-duration">Общий срок: <strong id="doc-duration"></strong></p></section>
+        <section id="doc-conditions-section" class="doc-section"><h2>Условия сотрудничества</h2><h3>Порядок оплаты</h3><div id="doc-payment" class="doc-prose"></div></section>
+        <section id="doc-extra-block" class="doc-section"><h3>Дополнительные условия</h3><div id="doc-conditions" class="doc-prose"></div></section>
+        <p class="doc-validity">Предложение действительно до <strong id="doc-valid-until"></strong>.</p>
+        <footer class="doc-footer"><p><strong>Следующий шаг</strong><br>Согласуем состав работ и ответим на вопросы по проекту.</p><div><strong>Марина Лескова</strong><span>Менеджер проектов</span><a href="mailto:hello@linia-web.example">hello@linia-web.example</a></div></footer>
+      </article>
+    </section>
+  </main>
+</body>
+</html>

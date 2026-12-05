@@ -1,0 +1,11 @@
+# Установщик и результаты сборки публикуются отдельно как GitHub Release
+/release/
+/node_modules/
+
+# Локальные настройки и временные файлы
+.env
+.env.*
+!.env.example
+*.log
+Thumbs.db
+Desktop.ini
